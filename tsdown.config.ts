@@ -8,6 +8,9 @@ export default defineConfig({
     enabled: true,
     fileName: 'server',
   },
+  deps: {
+    alwaysBundle: [/^hono/, /^@hono\//, /^ws$/, /^zod/],
+  },
   inputOptions: {
     experimental: { importAttributes: true },
   },
