@@ -54,12 +54,10 @@ async function getUserMedia() {
     const stream = await navigator.mediaDevices.getUserMedia({
       video: {
         facingMode: 'environment',
-        aspectRatio: 1,
+        aspectRatio: 1.7777777778, // 16:9
         frameRate: 60,
-        width: 1080,
+        width: 1920,
         height: 1080,
-        maxWidth: 1080,
-        maxHeight: 1080,
       },
     });
     return stream;

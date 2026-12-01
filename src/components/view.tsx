@@ -11,10 +11,10 @@ const containerClass = css`
 
   & > video {
     display: block;
-    width: 1080px;
+    width: 1920px;
     max-width: 100%;
     max-height: 100%;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
   }
 `;
