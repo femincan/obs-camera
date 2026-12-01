@@ -3,19 +3,22 @@
   "type": "module",
   "private": "true",
   "scripts": {
-    "dev": "pnpm run --hot src/index.tsx",
-    "build": "pnpm run build.ts"
+    "build": "tsdown"
   },
   "dependencies": {
-    "hono": "^4.13.23",
+    "@hono/node-server": "^2.1.11",
+    "hono": "^5.0.0-rc.1",
+    "ws": "^8.23.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.11",
+    "@types/ws": "^8.18.2",
     "eslint": "^10.16.0",
     "prettier": "^3.10.1",
-    "typescript": "^7.0.2",
+    "tsdown": "^0.23.7",
+    "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0"
   }
 }
