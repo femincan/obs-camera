@@ -2,6 +2,7 @@ import { serve, upgradeWebSocket } from '@hono/node-server';
 import { Hono } from 'hono';
 import { jsxRenderer } from 'hono/jsx-renderer';
 import type { WSContext } from 'hono/ws';
+import { createServer } from 'node:https';
 import { WebSocketServer } from 'ws';
 import * as z from 'zod';
 import certFileContent from '../cert/cert.pem' with { type: 'text' };
@@ -139,17 +140,18 @@ app.get('/', (c) => {
 });
 
 const wss = new WebSocketServer({ noServer: true });
-const server = serve({
-  fetch: app.fetch,
-  websocket: { server: wss },
-  port: PORT,
-  hostname: HOSTNAME,
-  serverOptions: {
-    cert: certFileContent,
-    key: keyFileContent,
+serve(
+  {
+    fetch: app.fetch,
+    hostname: HOSTNAME,
+    port: PORT,
+    createServer,
+    serverOptions: { cert: certFileContent, key: keyFileContent },
+    websocket: { server: wss },
   },
-});
-
-server.on('listening', () => {
-  console.log(`The server is running at: https://${getLocalIP()}:${PORT}`);
-});
+  (info) => {
+    console.log(
+      `The server is running at: https://${getLocalIP()}:${info.port}`,
+    );
+  },
+);
