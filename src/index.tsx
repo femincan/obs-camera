@@ -1,12 +1,13 @@
+import { serve, upgradeWebSocket } from '@hono/node-server';
 import { Hono } from 'hono';
-import { websocket, upgradeWebSocket } from 'hono/bun';
-import type { WSContext } from 'hono/ws';
 import { jsxRenderer } from 'hono/jsx-renderer';
+import type { WSContext } from 'hono/ws';
+import { WebSocketServer } from 'ws';
 import * as z from 'zod';
 import certFileContent from '../cert/cert.pem' with { type: 'text' };
 import keyFileContent from '../cert/key.pem' with { type: 'text' };
+import { Broadcast, DefaultLayout, View } from './components';
 import { getLocalIP } from './lib/utils';
-import { DefaultLayout, Broadcast, View } from './components';
 
 const HOSTNAME = '0.0.0.0';
 const PORT = 3000;
@@ -14,7 +15,7 @@ const app = new Hono<{ Variables: { ip: string; port: number } }>();
 
 app.use('*', async (c, next) => {
   const ip = getLocalIP();
-  const port = server.port;
+  const port = PORT;
 
   if (!ip || !port) {
     c.status(500);
@@ -133,14 +134,22 @@ app.get('/view', (c) => {
   return c.render(<View ip={ip} port={port} />);
 });
 
-const server = Bun.serve({
+app.get('/', (c) => {
+  return c.text('Hello! 👋');
+});
+
+const wss = new WebSocketServer({ noServer: true });
+const server = serve({
   fetch: app.fetch,
+  websocket: { server: wss },
   port: PORT,
   hostname: HOSTNAME,
-  tls: {
+  serverOptions: {
     cert: certFileContent,
     key: keyFileContent,
   },
-  websocket,
 });
-console.log(`The server is running at: https://${getLocalIP()}:${server.port}`);
+
+server.on('listening', () => {
+  console.log(`The server is running at: https://${getLocalIP()}:${PORT}`);
+});
