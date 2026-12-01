@@ -3,7 +3,8 @@
   "type": "module",
   "private": "true",
   "scripts": {
-    "build": "tsdown"
+    "build": "tsdown",
+    "start": "node dist/index.mjs"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",
